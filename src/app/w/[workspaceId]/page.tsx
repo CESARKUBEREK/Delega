@@ -1,3 +1,4 @@
+import { TRIAL_PAUSED } from "@/lib/pricing"
 import Link from "next/link"
 import { Suspense } from "react"
 import { runOrigin } from "@/lib/labels"
@@ -153,20 +154,23 @@ async function Today({ params }: { params: PageProps<"/w/[workspaceId]">["params
         // Al acabar la prueba: invitación al plan Solo (decisión del 7 nov).
         <section className="setup-banner flex-wrap" aria-labelledby="prueba-terminada">
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span id="prueba-terminada" className="font-semibold text-ink">Tu prueba gratuita ha terminado</span>
+            <span id="prueba-terminada" className="font-semibold text-ink">{TRIAL_PAUSED ? "La prueba gratuita está en pausa" : "Tu prueba gratuita ha terminado"}</span>
             <span className="text-sm text-graphite">
-              Con Solo, MarchaSolo sigue trabajando por ti: {SOLO_PLAN.monthlyTasks} tareas al mes por {SOLO_PLAN.price}. O conecta tu
-              propia IA y sigue sin límite de tareas.
+              {TRIAL_PAUSED
+                ? "Conecta tu propia IA para que tus automatizaciones funcionen, sin límite de tareas."
+                : `Con Solo, MarchaSolo sigue trabajando por ti: ${SOLO_PLAN.monthlyTasks} tareas al mes por ${SOLO_PLAN.price}. O conecta tu propia IA y sigue sin límite de tareas.`}
             </span>
           </span>
           <span className="flex flex-wrap items-center gap-3">
-            <a
-              href={SOLO_UPGRADE_URL}
-              className="setup-banner-cta"
-              {...(SOLO_UPGRADE_IS_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-              Pasar al plan Solo →
-            </a>
+            {TRIAL_PAUSED ? null : (
+              <a
+                href={SOLO_UPGRADE_URL}
+                className="setup-banner-cta"
+                {...(SOLO_UPGRADE_IS_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                Pasar al plan Solo →
+              </a>
+            )}
             <Link href={`${base}/integraciones#llms`} className="text-sm font-semibold text-link underline underline-offset-4">
               Conectar mi propia IA
             </Link>

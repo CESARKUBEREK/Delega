@@ -1,5 +1,6 @@
 "use client"
 
+import { TRIAL_PAUSED } from "@/lib/pricing"
 import Link from "next/link"
 import { InfoBanner, PrimaryButton, SecondaryButton } from "@/components/ui"
 import { useRouter } from "next/navigation"
@@ -99,7 +100,9 @@ export function RunPanel({
 
       {!aiReady ? (
         <p className="text-sm text-graphite">
-          Puedes ejecutarla con la prueba gratuita de MarchaSolo mientras quede saldo. Si se terminó, conecta tu IA en{" "}
+          {TRIAL_PAUSED
+            ? "La prueba gratuita está en pausa. Para ejecutarla, conecta tu IA en"
+            : "Puedes ejecutarla con la prueba gratuita de MarchaSolo mientras quede saldo. Si se terminó, conecta tu IA en"}{" "}
           <Link href={`${base}/integraciones`} className="text-link underline underline-offset-4">Integraciones</Link>.
         </p>
       ) : null}

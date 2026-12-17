@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Suspense } from "react"
 import { Sheet } from "@/components/sheet"
-import { PLANS } from "@/lib/pricing"
+import { PLANS, TRIAL_PAUSED, TRIAL_PAUSED_MESSAGE } from "@/lib/pricing"
 import { publicPageMetadata } from "@/lib/seo"
 import { SignupForm } from "./signup-form"
 
@@ -37,6 +37,11 @@ async function SignupContent({ searchParams }: SignupPageProps) {
       story="signup"
       footer={<SignupFooter />}
     >
+      {TRIAL_PAUSED ? (
+        <p className="mb-5 rounded-xl border border-rule bg-paper p-3 text-sm text-graphite">
+          <strong className="text-ink">Prueba en pausa.</strong> {TRIAL_PAUSED_MESSAGE}
+        </p>
+      ) : null}
       <SignupForm initialPlan={plan?.id} />
     </Sheet>
   )
