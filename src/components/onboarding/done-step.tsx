@@ -1,5 +1,6 @@
 "use client"
 
+import { TRIAL_PAUSED } from "@/lib/pricing"
 import Link from "next/link"
 import { useEffect, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
@@ -113,7 +114,7 @@ export function DoneStep({
         ? (ai.label ?? "Conectada")
         : trialAiAvailable
           ? "Prueba gratuita de MarchaSolo: no hace falta conectar la tuya"
-          : ai?.error ?? (trialRun === null ? "Comprobando la prueba gratuita…" : "Sin conectar: no hay IA y la prueba gratuita se ha terminado"),
+          : ai?.error ?? (trialRun === null ? "Comprobando la prueba gratuita…" : TRIAL_PAUSED ? "Sin conectar: la prueba gratuita está en pausa" : "Sin conectar: no hay IA y la prueba gratuita se ha terminado"),
     },
     ...neededConnections.map((connection) => ({
       label: CONNECTION_LABEL[connection],

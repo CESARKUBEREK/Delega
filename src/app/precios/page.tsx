@@ -1,15 +1,18 @@
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing-layout"
 import { publicPageMetadata } from "@/lib/seo"
-import { PLANS } from "@/lib/pricing"
+import { PLANS, TRIAL_PAUSED } from "@/lib/pricing"
 
 const pricingIntro =
   "Elige un plan y empieza a trabajar. Cada plan incluye la IA de MarchaSolo con un número de tareas al mes. Si ya tienes una cuenta de OpenAI, Anthropic, DeepSeek o Grok, puedes conectarla y usar MarchaSolo sin límite de tareas."
 
+const trialCta = TRIAL_PAUSED ? "Crear cuenta" : "Pruébalo gratis 14 días"
+
 export const metadata = publicPageMetadata({
   title: "Precios",
   description:
-    "Planes Solo, Negocio y Equipo de MarchaSolo, con la IA incluida y un número de tareas al mes. Prueba gratis 14 días, sin tarjeta.",
+    "Planes Solo, Negocio y Equipo de MarchaSolo, con la IA incluida y un número de tareas al mes." +
+    (TRIAL_PAUSED ? "" : " Prueba gratis 14 días, sin tarjeta."),
   path: "/precios",
 })
 
@@ -26,7 +29,7 @@ export default function PricingPage() {
             <p className="site-lead">{pricingIntro}</p>
             <div className="site-actions">
               <Link href="/crear-cuenta" className="btn btn-primary">
-                Pruébalo gratis 14 días
+                {trialCta}
               </Link>
               <Link href="/como-funciona" className="btn btn-secondary">
                 Cómo funciona
@@ -188,8 +191,9 @@ export default function PricingPage() {
               <details>
                 <summary>¿Qué pasa al terminar la prueba?</summary>
                 <div>
-                  La prueba dura 14 días. Tu cuenta y tus automatizaciones siguen ahí. Para que
-                  sigan trabajando, eliges un plan.
+                  {TRIAL_PAUSED
+                    ? "La prueba gratuita está en pausa. Si ya la usaste, tu cuenta y tus automatizaciones siguen ahí: conecta tu propia IA para que sigan trabajando."
+                    : "La prueba dura 14 días. Tu cuenta y tus automatizaciones siguen ahí. Para que sigan trabajando, eliges un plan."}
                 </div>
               </details>
               <details>
@@ -217,12 +221,13 @@ export default function PricingPage() {
               <div>
                 <h2 className="site-h2">Empieza por una tarea. Amplía cuando lo necesites.</h2>
                 <p>
-                  Crea tu cuenta y pruébalo 14 días con tu correo. Sin tarjeta y sin conectar tu
-                  propia IA.
+                  {TRIAL_PAUSED
+                    ? "Crea tu cuenta sin tarjeta y conecta tu propia IA para empezar."
+                    : "Crea tu cuenta y pruébalo 14 días con tu correo. Sin tarjeta y sin conectar tu propia IA."}
                 </p>
               </div>
               <Link href="/crear-cuenta" className="btn btn-primary">
-                Pruébalo gratis 14 días
+                {trialCta}
               </Link>
             </div>
           </div>

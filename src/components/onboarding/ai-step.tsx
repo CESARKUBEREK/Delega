@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from "react"
+import { TRIAL_PAUSED } from "@/lib/pricing"
 import { checkOnboardingAi, checkOnboardingTrial, trackOnboardingStep } from "@/app/w/[workspaceId]/onboarding/actions"
 
 export function AiStep({
@@ -101,9 +102,11 @@ export function AiStep({
     <section className="setup-panel flex flex-col gap-5">
       <div>
         <p className="text-sm font-semibold text-graphite">{stepLabel}</p>
-        <h2 className="rotulo text-xl mt-1">{fromTrial || trialAvailable ? "Tu IA para la prueba" : "Tu prueba gratuita ha terminado: conecta tu IA"}</h2>
+        <h2 className="rotulo text-xl mt-1">{fromTrial || trialAvailable ? "Tu IA para la prueba" : TRIAL_PAUSED ? "Conecta tu IA" : "Tu prueba gratuita ha terminado: conecta tu IA"}</h2>
         <p className="text-graphite mt-1">
-          Puedes continuar con la IA de prueba de MarchaSolo si tienes créditos disponibles, o conectar tu propia cuenta de IA como alternativa. Al terminar la prueba, los planes incluyen la IA de MarchaSolo; tu propia IA es opcional y no tiene límite de tareas.
+          {TRIAL_PAUSED
+            ? "La prueba gratuita con la IA de MarchaSolo está en pausa. Conecta tu propia cuenta de IA para poner en marcha tu automatización, o guárdala como borrador."
+            : "Puedes continuar con la IA de prueba de MarchaSolo si tienes créditos disponibles, o conectar tu propia cuenta de IA como alternativa. Al terminar la prueba, los planes incluyen la IA de MarchaSolo; tu propia IA es opcional y no tiene límite de tareas."}
         </p>
       </div>
 
@@ -217,7 +220,9 @@ export function AiStep({
           </button>
         ) : null}
         <p className="text-xs text-graphite">
-          El saldo de la prueba gratuita se comprueba en cada ejecución. Si se termina, eliges un plan (con la IA incluida) o conectas tu propia IA; la automatización no se pierde.
+          {TRIAL_PAUSED
+            ? "Si prefieres conectar tu IA más tarde, la automatización no se pierde."
+            : "El saldo de la prueba gratuita se comprueba en cada ejecución. Si se termina, eliges un plan (con la IA incluida) o conectas tu propia IA; la automatización no se pierde."}
         </p>
         <button type="button" onClick={onBack} className="text-sm text-graphite">
           ← Volver a la propuesta

@@ -77,3 +77,10 @@ export const PLANS: Plan[] = [
 // Prueba gratuita: propuestas preparadas y ejecuciones reales con la IA de
 // MarchaSolo durante 14 días o hasta 1 USD de IA, lo que llegue antes.
 export const TRIAL = { plans: 2, usd: 1, days: 14 }
+
+// Pausa de la IA de MarchaSolo (Cesar, 17 dic): las cuentas nuevas nacen sin
+// saldo de prueba. Para reactivarla: devolver los valores por defecto de
+// workspace_trial_credits con una migración y poner esto en false.
+export const TRIAL_PAUSED: boolean = true
+export const TRIAL_PAUSED_MESSAGE =
+  "La prueba gratuita con la IA de MarchaSolo no está disponible por ahora. Puedes crear tu cuenta y conectar tu propia IA."
